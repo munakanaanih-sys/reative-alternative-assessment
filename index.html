@@ -1740,7 +1740,7 @@ var r=n>=MIN?Math.floor(n/10)*10:n,el=document.createElement("div");el.id="wm-vi
 el.style.cssText="background:#12324a;color:#fff;text-align:center;padding:7px 12px;font-weight:600;font-size:15px;line-height:1.4;font-family:inherit;position:relative;z-index:50";
 function t(){var l=(document.documentElement.lang||"ar").slice(0,2),f=r.toLocaleString("en-US"),m=n>=MIN,b="<b style='color:#f2a541'>"+f+"</b>";
 el.dir=l=="en"?"ltr":"rtl";
-el.innerHTML="✨ "+(l=="he"?(m?"יותר מ־":"")+b+" כניסות לפלטפורמות ברקים חכמים":l=="en"?(m?"Over ":"")+b+" visits to Smart Sparks platforms":(m?"أكثر من ":"")+b+" زيارة لمنصات ومضات ذكية");}
+el.innerHTML="✨ "+(l=="he"?(m?"יותר מ־":"")+b+" כניסות לפלטפורמות הבזקים חכמים":l=="en"?(m?"Over ":"")+b+" visits to Smart Sparks platforms":(m?"أكثر من ":"")+b+" زيارة لمنصات ومضات ذكية");}
 t();document.body.insertBefore(el,document.body.firstChild);
 new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 }).catch(function(){});})();</script>
