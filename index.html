@@ -1,4 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="author" content="منى مصطفى · Muna Mustafa">
+<meta name="copyright" content="© 2026 Muna Mustafa. All rights reserved.">
 <title>ومضات ذكية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap">
@@ -878,6 +880,9 @@ function buildDocs(D, s, o){
   const logoBytes=(typeof LOGO_B64==="string"&&LOGO_B64)?Uint8Array.from(atob(LOGO_B64),c=>c.charCodeAt(0)):null;
   const logoHeader=()=>new D.Header({children:[new D.Paragraph({bidirectional:false,alignment:D.AlignmentType.RIGHT,
     children:logoBytes?[new D.ImageRun({data:logoBytes,transformation:{width:70,height:60}})]:[]})]});
+  const BRAND_LINE={ar:"أُعدّ بمساعدة منصة ومضات ذكية – منى مصطفى",he:"הוכן בסיוע פלטפורמת הבזקים חכמים – מונא מוסטפא",en:"Prepared with the Smart Flashes platform – Muna Mustafa"};
+  const brandFooter=lang=>new D.Footer({children:[new D.Paragraph({bidirectional:lang!=="en",alignment:D.AlignmentType.CENTER,
+    children:[new D.TextRun({text:BRAND_LINE[lang]||BRAND_LINE.ar,font:F,rightToLeft:lang!=="en",size:16,sizeComplexScript:16,color:"8A9592"})]})]});
   const reEsc=v=>v.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
   const kit=(lang,glossary)=>{
     const rtl=lang!=="en";
@@ -908,8 +913,8 @@ function buildDocs(D, s, o){
       return new D.TableCell({children:kids,shading:c.head?{fill:"E3EEEC",type:D.ShadingType.CLEAR,color:"auto"}:(c.side?{fill:"F5EBDC",type:D.ShadingType.CLEAR,color:"auto"}:undefined),margins:{top:80,bottom:80,left:110,right:110},width:c.w?{size:c.w,type:D.WidthType.PERCENTAGE}:undefined});};
     const table=(rows,opt={})=>new D.Table({visuallyRightToLeft:rtl,width:{size:100,type:D.WidthType.PERCENTAGE},rows:rows.map((row,i)=>new D.TableRow({tableHeader:i===0&&opt.header!==false,cantSplit:true,children:row.map((c,j)=>cell(c,{head:i===0&&opt.header!==false,side:opt.sideHead&&j===0&&(i>0||opt.header===false),blank:opt.blank&&i>0,w:opt.widths?opt.widths[j]:undefined}))}))});
     const gap=()=>para([run("")],{after:60});
-    const doc=children=>new D.Document({creator:"ومضات ذكية - Smart Sparks",styles:{default:{document:{run:{font:F,size:24,rightToLeft:rtl}}}},
-      sections:[{properties:{page:{margin:{top:1600,bottom:1000,left:1000,right:1000,header:400}}},headers:{default:logoHeader()},children}]});
+    const doc=children=>new D.Document({creator:"ومضات ذكية مع منى مصطفى",styles:{default:{document:{run:{font:F,size:24,rightToLeft:rtl}}}},
+      sections:[{properties:{page:{margin:{top:1600,bottom:1000,left:1000,right:1000,header:400}}},headers:{default:logoHeader()},footers:{default:brandFooter(lang)},children}]});
     return {run,runsFor,para,lines,h1,h2,h3,kv,table,gap,doc};
   };
 
@@ -1744,4 +1749,15 @@ el.innerHTML="✨ "+(l=="he"?(m?"יותר מ־":"")+b+" כניסות לפלטפ�
 t();document.body.insertBefore(el,document.body.firstChild);
 new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 }).catch(function(){});})();</script>
+<script>/* © 2026 منى مصطفى (Muna Mustafa) · ومضات ذكية · جميع الحقوق محفوظة · All rights reserved */
+(function(){if(document.getElementById("wm-rights"))return;
+var X={ar:["© 2026 منى مصطفى · ومضات ذكية · جميع الحقوق محفوظة","شروط الاستخدام"],he:["© 2026 מונא מוסטפא · הבזקים חכמים · כל הזכויות שמורות","תנאי שימוש"],en:["© 2026 Muna Mustafa · Smart Flashes · All rights reserved","Terms of use"]};
+var st=document.createElement("style");st.textContent="@media print{#wm-rights{display:none!important}}";document.head.appendChild(st);
+var el=document.createElement("div");el.id="wm-rights";
+el.style.cssText="background:#12324a;color:#dfe7ee;text-align:center;padding:10px 14px;font-size:13px;line-height:1.6;font-family:inherit;position:relative;z-index:1;width:100%;box-sizing:border-box;flex:none;grid-column:1/-1";
+var a=document.createElement("a");a.target="_blank";a.rel="noopener";a.style.cssText="color:#f2c063;font-weight:700;text-decoration:underline";
+var s=document.createElement("span");el.appendChild(s);el.appendChild(a);
+function t(){var l=(document.documentElement.lang||"ar").slice(0,2),x=X[l]||X.ar;if(!X[l])l="ar";el.dir=l=="en"?"ltr":"rtl";s.textContent=x[0]+" · ";a.textContent=x[1];a.href="https://munakanaanih-sys.github.io/Smart_Flashes_with_muna/?lang="+l+"#/terms";}
+t();document.body.appendChild(el);
+new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script>
 </body></html>
